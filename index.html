@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Portal ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="passwordScreen">
+    <h1>Secret Love Portal ❤️</h1>
+    <input id="pass" type="password" placeholder="Enter password">
+    <button onclick="checkPassword()">Unlock Universe ✨</button>
+</div>
+
+<div id="intro">
+    <h1>Rania ❤️ Ikram</h1>
+    <p>Three years. Three months. Infinite love.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home 🌌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<nav>
+    <a href="love.html">💌 Love Letter</a>
+    <a href="timeline.html">⏳ Timeline</a>
+    <a href="future.html">💍 Future</a>
+    <a href="quiz.html">🎮 Quiz</a>
+</nav>
+
+<h1>Welcome to Our Universe ❤️</h1>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Letter 💌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>💌 A Letter For You</h1>
+
+<div id="letter"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Timeline ⏳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Our Timeline 💖</h1>
+
+<div class="card">🌸 The Beginning</div>
+<div class="card">💌 Love grows</div>
+<div class="card">✨ Memories</div>
+<div class="card">🌍 Forever</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Future 💍</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Our Future Together 💖</h1>
+
+<div class="card">🏡 Home</div>
+<div class="card">✈️ Travel</div>
+<div class="card">🌙 Nights</div>
+<div class="card">❤️ Forever</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz 🎮</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Love Quiz ❤️</h1>
+
+<p>What does Ikram love most?</p>
+
+<button onclick="answer(true)">Everything ❤️</button>
+<button onclick="answer(false)">Only smile</button>
+
+<p id="result"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+    margin:0;
+    font-family:Poppins;
+    background:black;
+    color:white;
+    text-align:center;
+}
+
+/* PASSWORD */
+#passwordScreen {
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:black;
+}
+
+/* CARDS */
+.card {
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    margin:15px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:scale(1.05);
+}
+
+/* NAV */
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+// PASSWORD
+function checkPassword(){
+    const pass=document.getElementById("pass").value;
+
+    if(pass==="raniaandikram"){
+        document.getElementById("passwordScreen").style.display="none";
+        document.getElementById("intro").style.display="flex";
+
+        setTimeout(()=>{
+            window.location.href="home.html";
+        },3000);
+    }
+}
+
+// LETTER TYPEWRITER
+const text = `My dearest Rania,
+You are my universe.
+I love you endlessly ❤️`;
+
+let i=0;
+
+function type(){
+    const el=document.getElementById("letter");
+    if(!el) return;
+
+    if(i<text.length){
+        el.innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,40);
+    }
+}
+type();
+
+// QUIZ
+function answer(correct){
+    document.getElementById("result").innerHTML =
+    correct ? "Correct ❤️" : "It is EVERYTHING ❤️";
+}
+
+// SIMPLE GALAXY BACKGROUND
+const canvas=document.getElementById("galaxy");
+
+if(canvas){
+    const ctx=canvas.getContext("2d");
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    let stars=[];
+
+    for(let i=0;i<200;i++){
+        stars.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height
+        });
+    }
+
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle="white";
+
+        for(let s of stars){
+            ctx.fillRect(s.x,s.y,2,2);
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+}
